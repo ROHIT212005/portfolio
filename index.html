@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>R. Rohit — Full-Stack Developer & AI/ML Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:      #020408;
+  --surface: #080f1a;
+  --card:    #0c1825;
+  --border:  rgba(0,200,255,0.12);
+  --cyan:    #00c8ff;
+  --gold:    #ffd166;
+  --green:   #06ffa5;
+  --text:    #e8f4f8;
+  --muted:   #6b8fa3;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden;cursor:none}
+
+/* CURSOR */
+#cur{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;width:10px;height:10px;background:var(--cyan);border-radius:50%;transform:translate(-50%,-50%);mix-blend-mode:screen;transition:width .3s,height .3s,transform .15s}
+#cur-r{position:fixed;top:0;left:0;pointer-events:none;z-index:9998;width:38px;height:38px;border:1.5px solid var(--cyan);border-radius:50%;transform:translate(-50%,-50%);opacity:.4;transition:left .16s ease,top .16s ease}
+
+/* CANVAS */
+#c{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.1rem 3rem;backdrop-filter:blur(20px);background:rgba(2,4,8,.75);border-bottom:1px solid var(--border)}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.25rem;background:linear-gradient(135deg,var(--cyan),var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;transition:color .3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;background:var(--cyan);transform:scaleX(0);transition:transform .3s}
+.nav-links a:hover{color:var(--cyan)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-cta{padding:.5rem 1.2rem;background:linear-gradient(135deg,var(--cyan),var(--green));color:#020408;border-radius:7px;font-weight:700;font-size:.8rem;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,200,255,.3)}
+
+/* SECTIONS */
+section{position:relative;z-index:1}
+.container{max-width:1100px;margin:0 auto;padding:0 2rem}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 2rem}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,209,102,.1);border:1px solid rgba(255,209,102,.3);border-radius:100px;padding:.4rem 1rem;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--gold);letter-spacing:.08em;margin-bottom:2rem;animation:fadeUp .8s ease both}
+.hero-badge .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:pulse 2s infinite}
+.hero-name{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(3.2rem,8vw,7rem);line-height:.93;letter-spacing:-.04em;animation:fadeUp .8s .15s ease both}
+.line1{display:block;color:var(--text)}
+.line2{display:block;background:linear-gradient(135deg,var(--cyan),var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{margin:1.5rem auto 0;font-size:1.05rem;color:var(--muted);max-width:500px;line-height:1.75;animation:fadeUp .8s .3s ease both}
+.hero-ctas{margin-top:2.5rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:fadeUp .8s .45s ease both}
+.btn-p{padding:.85rem 2rem;background:linear-gradient(135deg,var(--cyan),var(--green));color:#020408;border:none;border-radius:8px;font-weight:700;font-size:.9rem;text-decoration:none;transition:transform .2s,box-shadow .2s;cursor:none}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,200,255,.3)}
+.btn-g{padding:.85rem 2rem;background:transparent;color:var(--text);border:1px solid var(--border);border-radius:8px;font-weight:500;font-size:.9rem;text-decoration:none;transition:all .3s;cursor:none}
+.btn-g:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-2px)}
+.scroll-hint{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;color:var(--muted);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;animation:fadeUp 1s 1.2s ease both}
+.scroll-line{width:1px;height:48px;background:linear-gradient(var(--cyan),transparent);animation:scrollDrop 2s ease-in-out infinite}
+
+/* AWARD BANNER */
+#ab{padding:1.4rem 3rem;background:linear-gradient(135deg,rgba(255,209,102,.07),rgba(255,209,102,.02));border-top:1px solid rgba(255,209,102,.2);border-bottom:1px solid rgba(255,209,102,.2);display:flex;align-items:center;justify-content:center;gap:1.5rem;flex-wrap:wrap;text-align:center}
+.ab-icon{font-size:2rem;animation:float 3s ease-in-out infinite}
+.ab-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;color:var(--gold);letter-spacing:.05em;text-transform:uppercase}
+.ab-sub{font-size:.8rem;color:var(--muted);margin-top:.2rem;max-width:580px}
+
+/* SECTION HEADER */
+.sec-head{margin-bottom:3rem;display:flex;align-items:center;gap:1.5rem}
+.sec-tag{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--cyan);letter-spacing:.15em;text-transform:uppercase;white-space:nowrap}
+.sec-title{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(1.9rem,4vw,2.7rem);letter-spacing:-.03em;line-height:1;white-space:nowrap}
+.sec-line{flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent)}
+
+/* ABOUT */
+#about{padding:7rem 0}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.about-p{color:var(--muted);line-height:1.8;font-size:.97rem;margin-bottom:.9rem}
+.about-p strong{color:var(--text)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:1.8rem}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem;transition:all .3s}
+.stat:hover{border-color:var(--cyan);transform:translateY(-3px)}
+.stat-n{font-family:'Syne',sans-serif;font-weight:800;font-size:2rem;background:linear-gradient(135deg,var(--cyan),var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat-l{font-size:.75rem;color:var(--muted);margin-top:.3rem}
+.chips{display:flex;flex-wrap:wrap;gap:.65rem}
+.chip{padding:.4rem .95rem;border-radius:100px;font-family:'JetBrains Mono',monospace;font-size:.72rem;border:1px solid var(--border);background:var(--card);color:var(--muted);transition:all .3s;cursor:default}
+.chip:hover{border-color:var(--cyan);color:var(--cyan);background:rgba(0,200,255,.07);transform:translateY(-2px)}
+.chip.ai{border-color:rgba(6,255,165,.3);color:var(--green);background:rgba(6,255,165,.06)}
+.chip.hl{border-color:rgba(0,200,255,.35);color:var(--cyan);background:rgba(0,200,255,.08)}
+.chip.gd{border-color:rgba(255,209,102,.3);color:var(--gold);background:rgba(255,209,102,.06)}
+
+/* EXPERIENCE */
+#experience{padding:7rem 0}
+.tl{position:relative;padding-left:2rem}
+.tl::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(var(--cyan),transparent)}
+.tl-item{position:relative;padding-bottom:3rem}
+.tl-dot{position:absolute;left:-2.35rem;top:.35rem;width:10px;height:10px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.tl-date{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--muted);letter-spacing:.08em;margin-bottom:.5rem}
+.tl-role{font-family:'Syne',sans-serif;font-weight:700;font-size:1.15rem;color:var(--text);margin-bottom:.2rem}
+.tl-co{font-size:.88rem;color:var(--cyan);margin-bottom:.8rem}
+.tl-buls{list-style:none}
+.tl-buls li{font-size:.88rem;color:var(--muted);line-height:1.75;padding-left:1.2rem;position:relative;margin-bottom:.4rem}
+.tl-buls li::before{content:'›';position:absolute;left:0;color:var(--cyan)}
+
+/* PROJECTS */
+#projects{padding:7rem 0}
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1.4rem}
+.proj-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.8rem;transition:all .4s cubic-bezier(.23,1,.32,1);position:relative;overflow:hidden}
+.proj-card::before{content:'';position:absolute;inset:0;background:radial-gradient(500px at var(--mx,50%) var(--my,50%),rgba(0,200,255,.07),transparent 70%);opacity:0;transition:opacity .4s}
+.proj-card:hover::before{opacity:1}
+.proj-card:hover{border-color:rgba(0,200,255,.38);transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,200,255,.1)}
+.proj-card.feat{border-color:rgba(255,209,102,.22);background:linear-gradient(135deg,var(--card),rgba(255,209,102,.04))}
+.proj-card.feat::before{background:radial-gradient(500px at var(--mx,50%) var(--my,50%),rgba(255,209,102,.07),transparent 70%)}
+.proj-card.feat:hover{border-color:rgba(255,209,102,.5);box-shadow:0 20px 60px rgba(255,209,102,.1)}
+.proj-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem}
+.proj-ico{font-size:1.7rem}
+.proj-lnk{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border:1px solid var(--border);border-radius:7px;color:var(--muted);text-decoration:none;font-size:.85rem;transition:all .3s}
+.proj-lnk:hover{border-color:var(--cyan);color:var(--cyan)}
+.proj-name{font-family:'Syne',sans-serif;font-weight:700;font-size:1.05rem;color:var(--text);margin-bottom:.6rem;line-height:1.35}
+.proj-desc{font-size:.85rem;color:var(--muted);line-height:1.72;margin-bottom:1.2rem}
+.proj-tags{display:flex;flex-wrap:wrap;gap:.35rem}
+.proj-tag{padding:.22rem .6rem;border-radius:100px;font-size:.67rem;font-family:'JetBrains Mono',monospace;border:1px solid var(--border);color:var(--muted)}
+
+/* RESEARCH */
+#research{padding:7rem 0}
+.res-card{background:linear-gradient(135deg,var(--card),rgba(255,209,102,.05));border:1px solid rgba(255,209,102,.25);border-radius:20px;padding:2.5rem;position:relative;overflow:hidden}
+.res-card::after{content:'🏆';position:absolute;right:2rem;top:2rem;font-size:3.5rem;opacity:.12}
+.res-conf{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.8rem}
+.res-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1.2rem;color:var(--text);line-height:1.45;margin-bottom:1rem}
+.res-desc{font-size:.88rem;color:var(--muted);line-height:1.82}
+.res-badges{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.3rem}
+.res-badge{display:inline-flex;align-items:center;gap:.35rem;background:rgba(255,209,102,.1);border:1px solid rgba(255,209,102,.3);border-radius:100px;padding:.32rem .85rem;font-size:.75rem;color:var(--gold);font-family:'JetBrains Mono',monospace}
+
+/* ACHIEVEMENTS */
+#achieve{padding:7rem 0}
+.ach-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.1rem}
+.ach-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem;display:flex;gap:1rem;align-items:flex-start;transition:all .3s}
+.ach-card:hover{border-color:var(--green);transform:translateY(-3px);box-shadow:0 10px 30px rgba(6,255,165,.08)}
+.ach-ico{font-size:1.5rem;flex-shrink:0}
+.ach-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.93rem;color:var(--text);margin-bottom:.3rem}
+.ach-sub{font-size:.78rem;color:var(--muted);line-height:1.55}
+
+/* CONTACT */
+#contact{padding:7rem 0 5rem;text-align:center}
+.con-inner{max-width:580px;margin:0 auto}
+.con-inner p{color:var(--muted);font-size:.97rem;line-height:1.8;margin-bottom:2rem}
+.con-links{display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap}
+.con-link{display:flex;align-items:center;gap:.5rem;padding:.7rem 1.3rem;border:1px solid var(--border);border-radius:10px;color:var(--muted);text-decoration:none;font-size:.83rem;transition:all .3s}
+.con-link:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-2px)}
+.con-link svg{width:15px;height:15px}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:1.4rem 3rem;text-align:center;font-size:.75rem;color:var(--muted);font-family:'JetBrains Mono',monospace}
+
+/* ORBS */
+.orb{position:fixed;border-radius:50%;pointer-events:none;z-index:0;filter:blur(120px);opacity:.22}
+.o1{width:600px;height:600px;background:var(--cyan);top:-200px;right:-200px}
+.o2{width:500px;height:500px;background:var(--green);bottom:-200px;left:-200px}
+.o3{width:350px;height:350px;background:var(--gold);top:50%;left:50%;transform:translate(-50%,-50%);opacity:.06}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.7)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes scrollDrop{0%{opacity:1;transform-origin:top;transform:scaleY(1)}100%{opacity:0;transform-origin:top;transform:scaleY(0)}}
+
+/* REVEAL */
+.rev{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s ease}
+.rev.on{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem}
+  .nav-links{display:none}
+  .about-grid{grid-template-columns:1fr;gap:2.5rem}
+}
+</style>
+</head>
+<body>
+
+<div class="orb o1"></div>
+<div class="orb o2"></div>
+<div class="orb o3"></div>
+<div id="cur"></div>
+<div id="cur-r"></div>
+<canvas id="c"></canvas>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">R.Rohit</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://rohitr-portfolio.netlify.app/" class="nav-cta" target="_blank">Portfolio ↗</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div style="position:relative;z-index:2;text-align:center">
+    <div class="hero-badge"><span class="dot"></span>🏆 Best Paper Award · ICISD'26 &nbsp;·&nbsp; IIT Bombay Ambassador · CGPA 8.07</div>
+    <h1 class="hero-name">
+      <span class="line1">R. Rohit</span>
+      <span class="line2">AI Engineer</span>
+    </h1>
+    <p class="hero-sub">Full-Stack Developer & AI/ML Engineer building intelligent systems — from Knowledge Graph RAG pipelines to production React apps.</p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn-p">View My Work</a>
+      <a href="mailto:rohitr212005@gmail.com" class="btn-g">Get In Touch</a>
+    </div>
+  </div>
+  <div class="scroll-hint"><div class="scroll-line"></div><span>Scroll</span></div>
+</section>
+
+<!-- AWARD BANNER -->
+<div id="ab">
+  <div class="ab-icon">🏆</div>
+  <div>
+    <div class="ab-title">Best Paper Award — ICISD'26</div>
+    <div class="ab-sub">International Conference on Intelligent Systems & Digital Transformation · SRM IST in collaboration with Cardiff Metropolitan University, Wales, UK · April 2026</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="sec-head rev">
+      <span class="sec-tag">01 / About</span>
+      <h2 class="sec-title">Who I Am</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="about-grid">
+      <div class="rev">
+        <p class="about-p">Final-year <strong>Computer Science Engineering</strong> student at SRM IST (CGPA: <strong>8.07/10</strong>). I build at the intersection of AI and the web.</p>
+        <p class="about-p">Awarded <strong>Best Paper</strong> at an international conference for research on Knowledge Graph-driven RAG systems for medical AI — in collaboration with <strong>Cardiff Metropolitan University, Wales</strong>.</p>
+        <p class="about-p">Shipped production React apps at <strong>ThinkUni</strong>, built AI tools used by real users, and represented <strong>IIT Bombay's Techfest</strong> as a College Ambassador (ranked under top 3000 nationally).</p>
+        <div class="stats">
+          <div class="stat"><div class="stat-n">8.07</div><div class="stat-l">CGPA / 10 (Final Year)</div></div>
+          <div class="stat"><div class="stat-n">1st</div><div class="stat-l">Best Paper Award · ICISD'26</div></div>
+          <div class="stat"><div class="stat-n">3+</div><div class="stat-l">AI Projects Shipped</div></div>
+          <div class="stat"><div class="stat-n">7+</div><div class="stat-l">Certifications Earned</div></div>
+        </div>
+      </div>
+      <div class="rev d2">
+        <div class="chips">
+          <span class="chip ai">Python</span>
+          <span class="chip hl">React</span>
+          <span class="chip ai">LangChain</span>
+          <span class="chip">Node.js</span>
+          <span class="chip ai">RAG Pipelines</span>
+          <span class="chip">JavaScript</span>
+          <span class="chip ai">PyTorch</span>
+          <span class="chip">MongoDB</span>
+          <span class="chip ai">Knowledge Graphs</span>
+          <span class="chip">REST APIs</span>
+          <span class="chip">SQL</span>
+          <span class="chip ai">LLMs</span>
+          <span class="chip">Tailwind CSS</span>
+          <span class="chip">Strapi CMS</span>
+          <span class="chip ai">Speech Processing</span>
+          <span class="chip">Java</span>
+          <span class="chip">C++</span>
+          <span class="chip gd">Agile/Scrum</span>
+          <span class="chip">Vite</span>
+          <span class="chip gd">Git</span>
+          <span class="chip ai">GenAI</span>
+          <span class="chip ai">GraphDB</span>
+          <span class="chip ai">SPARQL</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="sec-head rev">
+      <span class="sec-tag">02 / Experience</span>
+      <h2 class="sec-title">Where I've Worked</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="tl">
+      <div class="tl-item rev">
+        <div class="tl-dot"></div>
+        <div class="tl-date">Mar 2025 – Jun 2025</div>
+        <div class="tl-role">Frontend Developer Intern</div>
+        <div class="tl-co">ThinkUni · Chennai, Tamil Nadu</div>
+        <ul class="tl-buls">
+          <li>Built and shipped production-grade React components integrated with backend REST APIs, contributing to end-to-end feature delivery.</li>
+          <li>Conducted peer code reviews and performance optimisations, improving maintainability across the team codebase.</li>
+          <li>Collaborated with backend engineers ensuring reliable data flows and adherence to industry best practices.</li>
+        </ul>
+      </div>
+      <div class="tl-item rev d1">
+        <div class="tl-dot" style="background:var(--gold);box-shadow:0 0 12px var(--gold)"></div>
+        <div class="tl-date">Techfest, IIT Bombay</div>
+        <div class="tl-role">College Ambassador</div>
+        <div class="tl-co">Asia's Largest Science & Technology Festival · Ranked under Top 3000 Nationally</div>
+        <ul class="tl-buls">
+          <li>Represented IIT Bombay's Techfest — Asia's largest science & tech festival — as an official ambassador ranked under top 3000 nationally.</li>
+          <li>Drove campus outreach and promoted tech events, strengthening community engagement across disciplines.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="sec-head rev">
+      <span class="sec-tag">03 / Projects</span>
+      <h2 class="sec-title">What I've Built</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="proj-grid">
+      <div class="proj-card feat rev">
+        <div class="proj-top">
+          <div class="proj-ico">🎙️</div>
+          <a href="https://github.com/ROHIT212005/AI-Call-Center-Agent-with-Real-time-Voice-Coaching" class="proj-lnk" target="_blank">↗</a>
+        </div>
+        <div class="proj-name">AI Call Center Agent with Real-time Voice Coaching</div>
+        <div class="proj-desc">Real-time AI assistant analysing agent tone, pitch, and energy via speech processing — delivering instant, non-intrusive coaching feedback during live calls. Tackles Agentic AI reliability in business environments.</div>
+        <div class="proj-tags">
+          <span class="proj-tag">Python</span><span class="proj-tag">Speech Processing</span><span class="proj-tag">Agentic AI</span><span class="proj-tag">Real-time</span>
+        </div>
+      </div>
+      <div class="proj-card feat rev d1">
+        <div class="proj-top">
+          <div class="proj-ico">🧬</div>
+          <a href="https://github.com/ROHIT212005" class="proj-lnk" target="_blank">↗</a>
+        </div>
+        <div class="proj-name">OncoRAG — Final Year Project <span style="color:var(--gold);font-size:.8rem">🏆 Best Paper</span></div>
+        <div class="proj-desc">Hybrid Knowledge Graph + Graph-RAG QA system for oncology researchers. Custom OncoGraphRAG ontology (12 entity types, 8 predicates), automated PubMed ETL, text-to-SPARQL generation, and evidence-grounded responses with PubMed citations. Achieved Precision 0.45→0.81 (+80%) vs baseline LLM.</div>
+        <div class="proj-tags">
+          <span class="proj-tag">Python</span><span class="proj-tag">LangChain</span><span class="proj-tag">GraphDB</span><span class="proj-tag">SPARQL</span><span class="proj-tag">LLMs</span><span class="proj-tag">Streamlit</span><span class="proj-tag">Ragas</span>
+        </div>
+      </div>
+      <div class="proj-card rev d2">
+        <div class="proj-top">
+          <div class="proj-ico">🎬</div>
+          <a href="https://github.com/ROHIT212005" class="proj-lnk" target="_blank">↗</a>
+        </div>
+        <div class="proj-name">Netflix-style Movie Recommendation Engine</div>
+        <div class="proj-desc">Recommendation system using the Apriori algorithm for association rule mining on large datasets. Tuned support, confidence, and lift thresholds for high-quality suggestions with interactive real-time UI.</div>
+        <div class="proj-tags">
+          <span class="proj-tag">Python</span><span class="proj-tag">Apriori</span><span class="proj-tag">Data Mining</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="container">
+    <div class="sec-head rev">
+      <span class="sec-tag">04 / Research</span>
+      <h2 class="sec-title">Published Work</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="res-card rev">
+      <div class="res-conf">🏆 Best Paper Award · ICISD'26 · April 2026</div>
+      <div class="res-title">"Beyond Correlation in Oncology: A Knowledge Graph-Driven Graph RAG Framework for Hallucination-Mitigated Evidence Retrieval"</div>
+      <div class="res-desc">Designed a Graph RAG pipeline combining Knowledge Graphs with LLMs to retrieve oncology evidence while actively suppressing hallucination — a critical reliability challenge in medical AI. Presented at ICISD'26, organised by SRM IST Dept. of CSE in collaboration with Cardiff Metropolitan University, Wales, UK. Awarded Best Paper across all submissions at the two-day conference (6–7 April 2026).</div>
+      <div class="res-badges">
+        <span class="res-badge">🎓 Cardiff Metropolitan University, Wales, UK</span>
+        <span class="res-badge">📍 SRM IST · Dept. of CSE</span>
+        <span class="res-badge">📅 April 2026</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achieve">
+  <div class="container">
+    <div class="sec-head rev">
+      <span class="sec-tag">05 / Recognition</span>
+      <h2 class="sec-title">Achievements</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="ach-grid">
+      <div class="ach-card rev"><div class="ach-ico">🏆</div><div><div class="ach-title">Best Paper Award</div><div class="ach-sub">ICISD'26 · Cardiff Metropolitan University Collaboration · April 2026</div></div></div>
+      <div class="ach-card rev d1"><div class="ach-ico">🎓</div><div><div class="ach-title">CGPA 8.07 / 10</div><div class="ach-sub">Final Year · SRM IST · Computer Science Engineering</div></div></div>
+      <div class="ach-card rev d2"><div class="ach-ico">🚀</div><div><div class="ach-title">IIT Bombay Techfest Ambassador</div><div class="ach-sub">Ranked under Top 3000 Nationally · Asia's Largest Tech Festival</div></div></div>
+      <div class="ach-card rev d3"><div class="ach-ico">📜</div><div><div class="ach-title">7+ Certifications</div><div class="ach-sub">IBM · NPTEL · Coursera · ML, Data Science, OOP, OS</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="sec-head rev" style="justify-content:center;flex-direction:column;gap:.5rem;text-align:center">
+      <span class="sec-tag">06 / Contact</span>
+      <h2 class="sec-title">Let's Build Something</h2>
+    </div>
+    <div class="con-inner rev">
+      <p>Open to full-time roles, internships, research collaborations, and interesting conversations. I respond fast.</p>
+      <div class="con-links">
+        <a href="mailto:rohitr212005@gmail.com" class="con-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Email
+        </a>
+        <a href="https://github.com/ROHIT212005" class="con-link" target="_blank">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub
+        </a>
+        <a href="https://rohitr-portfolio.netlify.app/" class="con-link" target="_blank">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+          Portfolio
+        </a>
+        <a href="tel:+918484905256" class="con-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.63 19.79 19.79 0 01.07 2a2 2 0 012-2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.72 6.72l1.28-1.28a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          +91 8484905256
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>Built by R. Rohit &nbsp;·&nbsp; Chennai, India &nbsp;·&nbsp; <span style="color:var(--cyan)">rohitr212005@gmail.com</span></footer>
+
+<!-- THREE.JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// CURSOR
+const cur=document.getElementById('cur'), curR=document.getElementById('cur-r');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function loop(){rx+=(mx-rx)*.13;ry+=(my-ry)*.13;curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(loop)})();
+document.querySelectorAll('a,button,.proj-card,.stat,.ach-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.transform='translate(-50%,-50%) scale(2.5)';curR.style.opacity='.15'});
+  el.addEventListener('mouseleave',()=>{cur.style.transform='translate(-50%,-50%) scale(1)';curR.style.opacity='.4'});
+});
+
+// THREE.JS
+const canvas=document.getElementById('c');
+const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(innerWidth,innerHeight);
+
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(75,innerWidth/innerHeight,.1,1000);
+cam.position.z=3;
+
+// Particles
+const N=3000, geo=new THREE.BufferGeometry();
+const pos=new Float32Array(N*3), col=new Float32Array(N*3);
+for(let i=0;i<N;i++){
+  pos[i*3]=(Math.random()-.5)*12; pos[i*3+1]=(Math.random()-.5)*12; pos[i*3+2]=(Math.random()-.5)*12;
+  const r=Math.random();
+  if(r<.5){col[i*3]=0;col[i*3+1]=.78;col[i*3+2]=1}
+  else if(r<.75){col[i*3]=.02;col[i*3+1]=1;col[i*3+2]=.65}
+  else{col[i*3]=1;col[i*3+1]=.82;col[i*3+2]=.4}
+}
+geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+geo.setAttribute('color',new THREE.BufferAttribute(col,3));
+const pts=new THREE.Points(geo,new THREE.PointsMaterial({size:.014,vertexColors:true,transparent:true,opacity:.75}));
+scene.add(pts);
+
+// Wireframe icosahedron
+const ico=new THREE.Mesh(
+  new THREE.IcosahedronGeometry(1.3,1),
+  new THREE.MeshBasicMaterial({color:0x00c8ff,wireframe:true,transparent:true,opacity:.07})
+);
+scene.add(ico);
+
+// Torus ring
+const tor=new THREE.Mesh(
+  new THREE.TorusGeometry(1.9,.004,16,120),
+  new THREE.MeshBasicMaterial({color:0x06ffa5,transparent:true,opacity:.14})
+);
+tor.rotation.x=Math.PI/4;
+scene.add(tor);
+
+// Second torus
+const tor2=new THREE.Mesh(
+  new THREE.TorusGeometry(2.4,.003,16,120),
+  new THREE.MeshBasicMaterial({color:0xffd166,transparent:true,opacity:.07})
+);
+tor2.rotation.x=Math.PI/3;
+tor2.rotation.y=Math.PI/6;
+scene.add(tor2);
+
+// Mouse parallax
+let mmx=0,mmy=0;
+document.addEventListener('mousemove',e=>{mmx=(e.clientX/innerWidth-.5)*2;mmy=-(e.clientY/innerHeight-.5)*2});
+
+const clk=new THREE.Clock();
+(function animate(){
+  requestAnimationFrame(animate);
+  const t=clk.getElapsedTime();
+  pts.rotation.y=t*.04; pts.rotation.x=t*.018;
+  ico.rotation.x=t*.14; ico.rotation.y=t*.19;
+  tor.rotation.z=t*.09; tor.rotation.y=t*.04;
+  tor2.rotation.z=-t*.06; tor2.rotation.x=t*.05;
+  cam.position.x+=(mmx*.3-cam.position.x)*.05;
+  cam.position.y+=(mmy*.3-cam.position.y)*.05;
+  cam.lookAt(scene.position);
+  renderer.render(scene,cam);
+})();
+
+window.addEventListener('resize',()=>{
+  cam.aspect=innerWidth/innerHeight; cam.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight);
+});
+
+// Project card mouse glow
+document.querySelectorAll('.proj-card').forEach(c=>{
+  c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')});
+});
+
+// Scroll reveal
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.12});
+document.querySelectorAll('.rev').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
